@@ -158,23 +158,12 @@
         grid-column: 2;
       }
 
+      /* Every logo sits in a box of the same size. */
       .logo {
-        width: 132px;
-        height: 48px;
+        width: 64px;
+        height: 64px;
         object-fit: contain;
-        object-position: left top;
-      }
-
-      .logo.company-icon {
-        width: 44px;
-        height: 44px;
         color: var(--muted);
-      }
-
-      /* School seals have fine lines, so they need more room. */
-      .logo.seal {
-        width: 68px;
-        height: 68px;
       }
 
       .entry.no-logo {
@@ -318,18 +307,8 @@
           grid-column: 1;
         }
 
-        .logo,
-        .logo.company-icon {
-          height: 36px;
+        .logo {
           margin-bottom: 8px;
-        }
-
-        .logo.company-icon {
-          width: 36px;
-        }
-
-        .logo.seal {
-          height: 68px;
         }
 
         .title-row {
@@ -494,8 +473,8 @@
               class="logo"
               src="assets/doublespot.png"
               alt="DoubleSpot"
-              width="420"
-              height="97"
+              width="173"
+              height="173"
             />
             <div>
               <div class="title-row">
@@ -512,8 +491,8 @@
 
           <article class="entry">
             <svg
-              class="logo company-icon"
-              viewBox="0 0 24 24"
+              class="logo"
+              viewBox="1 1 22 22"
               aria-hidden="true"
               fill="none"
               stroke="currentColor"
@@ -546,7 +525,7 @@
 
           <article class="entry">
             <img
-              class="logo seal"
+              class="logo"
               src="assets/usc-seal.png"
               alt="University of Southern California"
               width="234"
@@ -563,7 +542,7 @@
 
           <article class="entry">
             <img
-              class="logo seal"
+              class="logo"
               src="assets/ncut.png"
               alt="National Chin-Yi University of Technology"
               width="192"

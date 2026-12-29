@@ -160,9 +160,23 @@
 
       .logo {
         width: 132px;
-        height: 44px;
+        height: 48px;
         object-fit: contain;
         object-position: left top;
+      }
+
+      .logo.company-icon {
+        width: 44px;
+        height: 44px;
+        color: var(--muted);
+      }
+
+      .entry.no-logo {
+        grid-template-columns: 1fr;
+      }
+
+      .entry.no-logo > div {
+        grid-column: 1;
       }
 
       .title-row {
@@ -298,9 +312,14 @@
           grid-column: 1;
         }
 
-        .logo {
-          height: 32px;
+        .logo,
+        .logo.company-icon {
+          height: 36px;
           margin-bottom: 8px;
+        }
+
+        .logo.company-icon {
+          width: 36px;
         }
 
         .title-row {
@@ -361,14 +380,7 @@
         <section id="research">
           <h2>Research</h2>
 
-          <article class="entry">
-            <img
-              class="logo"
-              src="assets/usc-viterbi.png"
-              alt="USC Viterbi School of Engineering"
-              width="1076"
-              height="184"
-            />
+          <article class="entry no-logo">
             <div>
               <div class="title-row">
                 <h3>Student Researcher, SLURM Lab, USC</h3>
@@ -416,14 +428,7 @@
             </div>
           </article>
 
-          <article class="entry">
-            <img
-              class="logo"
-              src="assets/ncut.png"
-              alt="National Chin-Yi University of Technology"
-              width="144"
-              height="144"
-            />
+          <article class="entry no-logo">
             <div>
               <div class="title-row">
                 <h3>Student Researcher, Smart Manufacturing Lab, NCUT</h3>
@@ -496,6 +501,23 @@
           </article>
 
           <article class="entry">
+            <svg
+              class="logo company-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h7A1.5 1.5 0 0 1 15 4.5V21"
+              />
+              <path d="M15 9h2.5A1.5 1.5 0 0 1 19 10.5V21" />
+              <path d="M3 21h18" />
+              <path d="M8.5 7h3M8.5 10.5h3M8.5 14h3M10 21v-3.5" />
+            </svg>
             <div>
               <div class="title-row">
                 <h3>Software Engineer, Yois</h3>
@@ -534,8 +556,8 @@
               class="logo"
               src="assets/ncut.png"
               alt="National Chin-Yi University of Technology"
-              width="144"
-              height="144"
+              width="192"
+              height="187"
             />
             <div>
               <div class="title-row">

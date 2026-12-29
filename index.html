@@ -171,6 +171,12 @@
         color: var(--muted);
       }
 
+      /* School seals have fine lines, so they need more room. */
+      .logo.seal {
+        width: 68px;
+        height: 68px;
+      }
+
       .entry.no-logo {
         grid-template-columns: 1fr;
       }
@@ -320,6 +326,10 @@
 
         .logo.company-icon {
           width: 36px;
+        }
+
+        .logo.seal {
+          height: 68px;
         }
 
         .title-row {
@@ -536,11 +546,11 @@
 
           <article class="entry">
             <img
-              class="logo"
-              src="assets/usc-viterbi.png"
-              alt="USC Viterbi School of Engineering"
-              width="1076"
-              height="184"
+              class="logo seal"
+              src="assets/usc-seal.png"
+              alt="University of Southern California"
+              width="234"
+              height="240"
             />
             <div>
               <div class="title-row">
@@ -553,7 +563,7 @@
 
           <article class="entry">
             <img
-              class="logo"
+              class="logo seal"
               src="assets/ncut.png"
               alt="National Chin-Yi University of Technology"
               width="192"

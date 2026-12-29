@@ -6,7 +6,7 @@
     <title>Max Shen</title>
     <meta
       name="description"
-      content="Max Shen is a robot learning researcher at USC working on tactile simulation, world-model policy evaluation, and data pipelines for manipulation."
+      content="Max Shen is a robot learning researcher at USC working on world models, vision-language models, reinforcement learning, and tactile sensing."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
         --muted: #5f5b54;
         --line: #e4e2dd;
         --cardinal: #990000;
-        --date-col: 168px;
+        --side: 148px;
       }
 
       * {
@@ -65,7 +65,10 @@
       h2,
       h3,
       p,
+      h4,
       ul,
+      dl,
+      dd,
       figure {
         margin: 0;
         padding: 0;
@@ -78,7 +81,7 @@
       /* Intro */
       .intro {
         display: grid;
-        grid-template-columns: var(--date-col) 1fr;
+        grid-template-columns: var(--side) 1fr;
         column-gap: 28px;
         grid-template-rows: auto auto 1fr;
       }
@@ -126,9 +129,9 @@
         margin-top: 12px;
       }
 
-      /* Sections: a date column, then the content */
+      /* Sections: a logo column, then the content */
       section {
-        margin-top: 52px;
+        margin-top: 48px;
       }
 
       h2 {
@@ -142,12 +145,34 @@
 
       .entry {
         display: grid;
-        grid-template-columns: var(--date-col) 1fr;
+        grid-template-columns: var(--side) 1fr;
         column-gap: 28px;
         padding-top: 22px;
       }
 
+      .entry + .entry {
+        padding-top: 30px;
+      }
+
+      .entry > div {
+        grid-column: 2;
+      }
+
+      .logo {
+        width: 132px;
+        height: 44px;
+        object-fit: contain;
+        object-position: left top;
+      }
+
+      .title-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 0 20px;
+      }
+
       .date {
+        flex: none;
         color: var(--muted);
         font-size: 16px;
         font-variant-numeric: tabular-nums;
@@ -156,7 +181,13 @@
       h3 {
         font-size: 18px;
         font-weight: 600;
-        line-height: 1.35;
+        line-height: 1.4;
+      }
+
+      h4 {
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.4;
       }
 
       .where {
@@ -164,21 +195,37 @@
       }
 
       .summary {
-        margin-top: 6px;
+        margin-top: 4px;
       }
 
-      #experience .entry,
-      #education .entry {
+      .line,
+      dl {
         padding-top: 16px;
       }
 
-      .tools {
-        padding-top: 16px;
+      .project {
+        margin-top: 16px;
       }
 
-      /* Project figure (sits beside the text) */
-      .entry.has-figure {
-        grid-template-columns: var(--date-col) 1fr 168px;
+      .project p {
+        margin-top: 2px;
+      }
+
+      /* A project with a figure beside the text */
+      .project.has-figure {
+        display: grid;
+        grid-template-columns: 1fr 140px;
+        column-gap: 28px;
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: var(--side) 1fr;
+        gap: 6px 28px;
+      }
+
+      dt {
+        color: var(--muted);
       }
 
       figure svg {
@@ -242,13 +289,35 @@
         }
 
         .entry,
-        .entry.has-figure {
+        .project.has-figure,
+        dl {
           grid-template-columns: 1fr;
         }
 
+        .entry > div {
+          grid-column: 1;
+        }
+
+        .logo {
+          height: 32px;
+          margin-bottom: 8px;
+        }
+
+        .title-row {
+          flex-direction: column;
+        }
+
+        dl {
+          row-gap: 0;
+        }
+
+        dd {
+          margin-bottom: 10px;
+        }
+
         figure {
-          width: 168px;
-          margin-top: 16px;
+          width: 160px;
+          margin-top: 14px;
         }
       }
     </style>
@@ -277,9 +346,9 @@
           <p>
             I am an M.S. student in Computer Science at the University of
             Southern California and a student researcher in the
-            <a href="https://slurm-lab-usc.github.io/">SLURM Lab</a> with Prof.
-            Daniel Seita. I work on tactile simulation, world-model policy
-            evaluation, and data pipelines for robot manipulation.
+            <a href="https://slurm-lab-usc.github.io/">SLURM Lab</a>, advised by
+            Prof. Daniel Seita. I work on world models, vision-language models,
+            reinforcement learning, and tactile sensing for robots.
           </p>
           <p>
             I am looking for Robotics ML Engineer and Research Engineer roles.
@@ -289,153 +358,152 @@
       </header>
 
       <main>
-        <section id="projects">
-          <h2>Projects</h2>
-
-          <article class="entry has-figure">
-            <p class="date">Sep 2026 – now</p>
-            <div>
-              <h3>Tactile real-to-sim-to-real for dexterous manipulation</h3>
-              <p class="where">SLURM Lab, USC</p>
-              <p class="summary">
-                A calibrated touch simulator, so dexterous policies can be
-                trained with RL in simulation and moved to a real robot. My
-                elastic-pad sensor model recovers 98% of the applied contact
-                force in MuJoCo, compared with 22% for the built-in sensor.
-              </p>
-            </div>
-            <figure>
-              <svg
-                id="pad"
-                viewBox="-172 -16 344 422"
-                role="img"
-                aria-label="A fingertip touch sensor with 127 sensing points. The points under the contact light up."
-              ></svg>
-              <figcaption>
-                A 127-point fingertip pad, laid out like the sensors I simulate.
-                Touch it, and hold to press harder.
-              </figcaption>
-            </figure>
-          </article>
+        <section id="research">
+          <h2>Research</h2>
 
           <article class="entry">
-            <p class="date">Aug 2026 – now</p>
+            <img
+              class="logo"
+              src="assets/usc-viterbi.png"
+              alt="USC Viterbi School of Engineering"
+              width="1076"
+              height="184"
+            />
             <div>
-              <h3>Hallucination detection for world-model policy evaluation</h3>
-              <p class="where">SLURM Lab, USC</p>
-              <p class="summary">
-                World models can test robot policies without real-robot trials,
-                but they hallucinate. This 240-pair, 16-task benchmark tests
-                whether vision-language models can catch those errors.
-              </p>
-            </div>
-          </article>
+              <div class="title-row">
+                <h3>Student Researcher, SLURM Lab, USC</h3>
+                <p class="date">Jan 2026 – now</p>
+              </div>
+              <p class="where">Advisor: Prof. Daniel Seita</p>
 
-          <article class="entry">
-            <p class="date">May – Aug 2026</p>
-            <div>
-              <h3>Bimanual long-horizon manipulation</h3>
-              <p class="where">Graphen R&amp;D internship</p>
-              <p class="summary">
-                One arm holds a basket while the other places items in it. My
-                Diffusion Transformer policy reached 60% success on the real
-                robot in this 40-second task. I also built the data collection
-                pipeline, which doubled throughput to 50 episodes an hour.
-              </p>
-            </div>
-          </article>
+              <div class="project has-figure">
+                <div>
+                  <h4>
+                    Tactile real-to-sim-to-real for dexterous manipulation
+                  </h4>
+                  <p>
+                    My simulated fingertip sensor lights up the same number of
+                    touch points as the real one (ratio 1.00, against 0.14 for
+                    MuJoCo's built-in sensor), the closest of 5 models tested.
+                    Touch policies trained with PPO raised in-hand rotation by
+                    44% in simulation and ran zero-shot on a real LEAP hand.
+                  </p>
+                </div>
+                <figure>
+                  <svg
+                    id="pad"
+                    viewBox="-172 -16 344 422"
+                    role="img"
+                    aria-label="A fingertip touch sensor with 127 sensing points. The points under the contact light up."
+                  ></svg>
+                  <figcaption>
+                    127 touch points, laid out like the sensors I simulate.
+                    Press it.
+                  </figcaption>
+                </figure>
+              </div>
 
-          <article class="entry">
-            <p class="date">Jan – May 2026</p>
-            <div>
-              <h3>Parameter merging for continual adaptation in VLA models</h3>
-              <p class="where">USC</p>
-              <p class="summary">
-                Vision-language-action (VLA) policies often forget old skills
-                when they learn new ones. We tested parameter merging as a
-                lightweight fix. Averaging across the language backbone and
-                action layers gave the most reliable balance.
-              </p>
+              <div class="project">
+                <h4>
+                  Hallucination detection for world-model policy evaluation
+                </h4>
+                <p>
+                  World models can test robot policies without real-robot
+                  trials, but they hallucinate. I study whether vision-language
+                  models can catch those errors.
+                </p>
+              </div>
             </div>
           </article>
 
           <article class="entry">
-            <p class="date">Oct – Dec 2025</p>
+            <img
+              class="logo"
+              src="assets/ncut.png"
+              alt="National Chin-Yi University of Technology"
+              width="144"
+              height="144"
+            />
             <div>
-              <h3>Cross-domain benchmarking of CNNs for visual affordance</h3>
-              <p class="where">University of Washington</p>
-              <p class="summary">
-                Affordance models find which part of an object a robot can
-                grasp, cut, or contain with. I moved three of them from real to
-                synthetic images: all lost accuracy, and DeepLabV3+ held up
-                better than U-Net and SegNet.
-              </p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <p class="date">Aug 2022 – Jul 2023</p>
-            <div>
-              <h3>Thermal tilt control for CNC machines</h3>
-              <p class="where">Smart Manufacturing Lab, NCUT</p>
-              <p class="summary">
-                Held spindle tilt within ±1 µm over 8-hour runs, down from a −3
-                to 4 µm range. We combined a neural network that predicts tilt
-                with closed-loop control fed by 20 wireless temperature sensors
-                we built.
-              </p>
-            </div>
-          </article>
-
-          <article class="entry">
-            <p class="date">Sep 2021 – Jun 2022</p>
-            <div>
-              <h3>Encrypted drone reconnaissance</h3>
-              <p class="where">NCUT</p>
-              <p class="summary">
-                An obstacle-avoiding drone that maps its surroundings and
-                streams encrypted video to a phone in real time.
-              </p>
+              <div class="title-row">
+                <h3>Student Researcher, Smart Manufacturing Lab, NCUT</h3>
+                <p class="date">Aug 2022 – Jul 2023</p>
+              </div>
+              <p class="where">Advisor: Prof. Yu-Chi Liu</p>
+              <div class="project">
+                <h4>
+                  Adaptive thermal equilibrium control system for CNC machines
+                </h4>
+                <p>
+                  Held spindle tilt within ±1 µm, down from a −3 to 4 µm range,
+                  with closed-loop control fed by 20 wireless sensors we built.
+                  Our neural network predicts thermal tilt with 0.5 µm RMSE.
+                </p>
+              </div>
             </div>
           </article>
         </section>
 
+        <section id="publications">
+          <h2>Publications</h2>
+          <p class="line">One paper under review at RSS 2027.</p>
+        </section>
+
         <section id="experience">
           <h2>Experience</h2>
+
           <article class="entry">
-            <p class="date">Jan 2026 – now</p>
+            <img
+              class="logo"
+              src="assets/graphen.png"
+              alt="Graphen"
+              width="143"
+              height="144"
+            />
             <div>
-              <h3>Student Researcher</h3>
-              <p class="where">SLURM Lab, USC, with Prof. Daniel Seita</p>
+              <div class="title-row">
+                <h3>Robotics AI Intern, Graphen</h3>
+                <p class="date">May 2026 – Aug 2026</p>
+              </div>
+              <p class="summary">
+                Reached 60% real-robot success on a 40+ second bimanual
+                pick-and-place task with a Diffusion Transformer policy. Doubled
+                demonstration collection to 50 episodes an hour, and built
+                automatic checks that removed 200+ bad episodes.
+              </p>
             </div>
           </article>
+
           <article class="entry">
-            <p class="date">May – Aug 2026</p>
+            <img
+              class="logo"
+              src="assets/doublespot.png"
+              alt="DoubleSpot"
+              width="420"
+              height="97"
+            />
             <div>
-              <h3>Robotics AI Intern</h3>
-              <p class="where">Graphen, Taipei</p>
+              <div class="title-row">
+                <h3>Software Engineer Intern, DoubleSpot</h3>
+                <p class="date">Sep 2025 – Dec 2025</p>
+              </div>
+              <p class="summary">
+                Cut development cycles from two months to one week by
+                re-architecting the stack, and onboarded 100+ client
+                organizations onto a multi-tenant AWS platform.
+              </p>
             </div>
           </article>
+
           <article class="entry">
-            <p class="date">Sep – Dec 2025</p>
             <div>
-              <h3>Software Engineer Intern</h3>
-              <p class="where">DoubleSpot, Seattle</p>
-            </div>
-          </article>
-          <article class="entry">
-            <p class="date">Aug 2023 – Jul 2025</p>
-            <div>
-              <h3>Software Engineer</h3>
-              <p class="where">Yois, Taipei</p>
-            </div>
-          </article>
-          <article class="entry">
-            <p class="date">Aug 2022 – Jul 2023</p>
-            <div>
-              <h3>Student Researcher</h3>
-              <p class="where">
-                Smart Manufacturing Lab, NCUT, with Prof. Yu-Chi Liu
+              <div class="title-row">
+                <h3>Software Engineer, Yois</h3>
+                <p class="date">Aug 2023 – Jul 2025</p>
+              </div>
+              <p class="summary">
+                Developed and maintained mobile and web apps, with backend REST
+                APIs and automated API tests.
               </p>
             </div>
           </article>
@@ -443,30 +511,62 @@
 
         <section id="education">
           <h2>Education</h2>
+
           <article class="entry">
-            <p class="date">Jan 2026 – 2027</p>
+            <img
+              class="logo"
+              src="assets/usc-viterbi.png"
+              alt="USC Viterbi School of Engineering"
+              width="1076"
+              height="184"
+            />
             <div>
-              <h3>M.S. Computer Science</h3>
-              <p class="where">University of Southern California, GPA 4.0</p>
+              <div class="title-row">
+                <h3>University of Southern California</h3>
+                <p class="date">Jan 2026 – 2027</p>
+              </div>
+              <p class="where">M.S. in Computer Science, GPA 4.0/4.0</p>
             </div>
           </article>
+
           <article class="entry">
-            <p class="date">Sep 2019 – Jun 2023</p>
+            <img
+              class="logo"
+              src="assets/ncut.png"
+              alt="National Chin-Yi University of Technology"
+              width="144"
+              height="144"
+            />
             <div>
-              <h3>B.Eng. Computer Science and Information Engineering</h3>
+              <div class="title-row">
+                <h3>National Chin-Yi University of Technology (NCUT)</h3>
+                <p class="date">Sep 2019 – Jun 2023</p>
+              </div>
               <p class="where">
-                National Chin-Yi University of Technology (NCUT)
+                B.Eng. in Computer Science and Information Engineering
               </p>
             </div>
           </article>
         </section>
 
-        <section id="tools">
-          <h2>Tools</h2>
-          <p class="tools">
-            Python, C++, PyTorch, Isaac Sim, Isaac Lab, MuJoCo, ROS2, Docker,
-            AWS
-          </p>
+        <section id="skills">
+          <h2>Skills</h2>
+          <dl>
+            <dt>Languages</dt>
+            <dd>Python, C++, TypeScript, SQL</dd>
+            <dt>Robot learning</dt>
+            <dd>
+              Reinforcement learning, imitation learning, Diffusion Policy, VLA,
+              VLM, world models, tactile
+            </dd>
+            <dt>Tools</dt>
+            <dd>
+              PyTorch, Isaac Sim/Lab, MuJoCo, ROS2, LeRobot, Cosmos, OpenCV,
+              Docker, Linux, Git, AWS
+            </dd>
+            <dt>Certification</dt>
+            <dd>NVIDIA Isaac for Accelerated Robotics (Jun 2026)</dd>
+          </dl>
         </section>
       </main>
 
